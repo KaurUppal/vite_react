@@ -21,21 +21,21 @@ const defaultData: DatabaseData = {
       id: "richard",
       name: "Richard Kalehoff",
       handle: "@richardkalehoff",
-      avatarURL: "richard.jpg",
+      avatarURL: "richard.jpg"
     },
     {
       id: "karen",
       name: "Karen Isgrigg",
       handle: "@karen_isgrigg",
-      avatarURL: "karen.jpg",
+      avatarURL: "karen.jpg"
     },
     {
       id: "tyler",
       name: "Tyler McGinnis",
       handle: "@tylermcginnis",
-      avatarURL: "tyler.jpg",
-    },
-  ],
+      avatarURL: "tyler.jpg"
+    }
+  ]
 };
 
 let token: string = localStorage.token;
@@ -51,7 +51,7 @@ const getDataForToken = (): DatabaseData => {
 
 const addContact = (contact: Partial<Contact>): Contact => {
   if (!contact.id) {
-    contact.id = Math.random().toString(36).substr(-8);
+    contact.id = Math.random().toString(36).slice(-8);
   }
 
   getDataForToken().contacts.push(contact as Contact);
@@ -70,26 +70,16 @@ const removeContact = (id: string): { contact: Contact | undefined } => {
   return { contact };
 };
 
-export const getAll = (): Promise<Contact[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(getDataForToken().contacts);
-    }, 200);
-  });
+export const getAll = async (): Promise<Contact[]> => {
+ return getDataForToken().contacts
 };
 
-export const remove = (contact: Contact): Promise<Contact | undefined> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(removeContact(contact.id).contact);
-    }, 200);
-  });
+export const remove = async (
+  contact: Contact
+): Promise<Contact | undefined> => {
+  return removeContact(contact.id).contact;
 };
 
-export const create = (body: Partial<Contact>): Promise<Contact> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(addContact(body));
-    }, 200);
-  });
+export const create = async (body: Partial<Contact>): Promise<Contact> => {
+  return addContact(body);
 };
